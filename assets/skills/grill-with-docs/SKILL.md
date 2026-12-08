@@ -9,7 +9,7 @@ user-invocable: true
 
 The card interview, plus the two artifacts that require judgement. Every other grilling skill leaves the outcome in the conversation; this one writes down what a later reader will need.
 
-Load and follow `grilling` for the interview, and apply the card rules in [references/form-batching.md](references/form-batching.md) for how each round is asked. This skill never changes how questions are asked — only what gets written down afterwards.
+Load and follow `grilling` for the interview, and apply the card rules in [references/form-batching.md](references/form-batching.md) for how each round is asked. This skill never changes how questions are asked — only what gets written down afterwards. The closing audit: [references/completeness.md](references/completeness.md).
 
 ## Two artifacts, both earned
 
@@ -31,10 +31,11 @@ The verbatim decision log is **not** this skill's job, but this skill still offe
 - **ADR gates are all three or nothing.** Hard to reverse, surprising without context, a real trade-off. Format and the qualifying-decision list: [references/adr-format.md](references/adr-format.md).
 - **Create files lazily.** No glossary until the first term settles; no `docs/adr/` until the first ADR is earned. Never scaffold empty directories up front.
 - **Challenge the user's wording** against the existing glossary rather than quietly redefining a term that is already defined.
+- **Do not write from an "assumption".** If a decision was never asked, the session is unfinished — ask it. Files are written only from answers the user gave.
 
 ## Close
 
-The interview ends as it does in `grilling`: settled decisions, remaining assumptions, open questions. Then:
+The interview ends as it does in `grilling`: run the completeness sweep first, open the close with one coverage line (answered / declined / zero unasked), then report the settled decisions and the declined questions. No assumptions section. Then:
 
 1. Write the glossary and ADR artifacts for what was **confirmed**, and report the exact paths written. If nothing was confirmed, write nothing.
 2. **Offer the decision log, once**, exactly as [references/decision-log.md](references/decision-log.md) describes. Write it only on a yes.

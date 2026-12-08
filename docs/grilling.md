@@ -7,9 +7,9 @@ The interview discipline everything else in this bundle loads. You rarely invoke
 Maps a plan as a **design tree**, then works it in rounds:
 
 1. compute the **frontier** — every decision whose prerequisites are settled;
-2. ask that whole layer, each question carrying a recommended answer;
+2. ask that whole layer, each question carrying a recommended answer and the detail floor;
 3. wait for answers, recompute, ask the next layer;
-4. stop when the frontier is empty.
+4. stop when the frontier is empty **and the completeness sweep finds no unasked branch**.
 
 Facts are the model's job to establish. Decisions are the user's to make. Nothing is acted on until the user confirms a shared understanding.
 
@@ -28,7 +28,7 @@ Here it is a real skill because the `skill` tool enforces `isModelInvocable` bef
 - The questions arrive in layers, not as one wall.
 - Each question says what the model would do, in one sentence.
 - Questions the codebase can answer were answered by reading the codebase.
-- The session ends with settled decisions and named assumptions, and nothing else.
+- The session ends with every branch answered or explicitly declined — no unasked decision is relabelled as an assumption.
 
 ## Common questions
 
@@ -36,7 +36,7 @@ Here it is a real skill because the `skill` tool enforces `isModelInvocable` bef
 
 **Why does it ask me to confirm before acting?** Because an interview that starts producing code turns into a briefing — the user stops deciding and starts reviewing.
 
-**What if I skip a question?** It stays open, and the closing summary lists it as open. Skipping is never read as "no".
+**What if I skip a question?** It stays open and is re-asked once, in detail, with a note that you skipped it. Only a second skip makes it declined, and then the closing summary lists it as open. Skipping is never read as "no".
 
 ## Where it fits
 

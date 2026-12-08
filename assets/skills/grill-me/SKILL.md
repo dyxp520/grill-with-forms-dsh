@@ -9,7 +9,7 @@ user-invocable: true
 
 Interview the user about a plan or design in **open questions**, so they answer in their own words instead of picking from a list you wrote too early.
 
-Load and follow `grilling` for the interview itself. This skill decides only **how a round is asked**.
+Load and follow `grilling` for the interview itself. This skill decides only **how a round is asked**. The closing audit: [references/completeness.md](references/completeness.md).
 
 ## Ask one round at a time
 
@@ -22,6 +22,8 @@ Ask the whole frontier in one round, as prose. Number the questions so answers c
 > **Q2 — Who can trigger it**
 > Every user, or an admin flag? This decides whether we need a permission check at all.
 > *I would start user-triggered*: the permission surface is not worth it for 0.1.
+
+Each question carries the detail floor: the settled context, the decision, what the answer changes, the recommendation and why the obvious alternative loses, plus the boundary case when the choice is subtle. The floor and examples: [references/completeness.md](references/completeness.md).
 
 Then stop and wait. Do not pre-empt their answers, and do not ask the next layer in the same message.
 
@@ -37,14 +39,14 @@ If the user asks for clickable cards, or the frontier is a set of independent en
 
 - Every question carries your recommendation and its reason, in prose.
 - Facts are yours to look up; decisions are theirs to make.
-- A skipped question stays open. Do not fill it in.
-- The session ends when the frontier is empty, and nothing is acted on before the user confirms a shared understanding.
+- A skipped question stays open. Re-ask it once, in detail; only a second skip makes it declined.
+- The session ends when every surviving branch is answered or declined, and nothing is acted on before the user confirms a shared understanding.
 
 ## Close
 
-When the frontier is empty:
+When the sweep is clean ([references/completeness.md](references/completeness.md)):
 
-1. List the settled decisions one line each, and the remaining assumptions as assumptions.
+1. Start with one coverage line — how many branches answered, how many declined, zero unasked. Then list every settled decision, one line: decision → answer → what it now fixes. Then every declined question, one line: what stays open because of it. No assumptions section.
 2. **Offer the decision log, once.** Open questions soften even faster than cards do — an answer phrased in the user's own words is exactly what a later summary paraphrases away. Ask in a single prose line whether to write the answers to `.grill/<slug>-decisions.md`. Protocol, wording and format: [references/decision-log.md](references/decision-log.md). Write only on a yes.
 3. **Never write a glossary or an ADR.** Those need judgement about the project and belong to `/grill-with-docs`.
 

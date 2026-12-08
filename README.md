@@ -16,7 +16,8 @@
   → 一次 ask_user_question 调用问完这一层
   → 原生卡片：单选 / 多选 / 推荐徽标 / 自由填写
   → 答案回来，重算前沿，再问下一层
-  → 前沿空了 → 汇总已定决策 + 剩余假设
+  → 前沿空了 → 清点整棵设计树：未问的全部补问
+  → 全部已答或用户明确跳过 → 汇总已定决策 + 被跳过的题
 ```
 
 ## 三个入口
@@ -45,7 +46,7 @@ dsh plugin --profile desktop add dsh-grill-with-forms
 
 ```powershell
 dsh plugin --profile desktop add github:Binghui-H/grill-with-forms-dsh
-dsh plugin --profile desktop add ./dsh-grill-with-forms-0.1.0.tgz
+dsh plugin --profile desktop add ./dsh-grill-with-forms-0.1.1.tgz
 ```
 
 本地开发时可以直接指向工作目录：
@@ -109,7 +110,21 @@ foreach ($skill in 'grilling','grill-me','grill-with-forms','grill-with-docs') {
 
 ## 收尾与产物
 
-每个会话收尾都是三步：汇总已定决策 + 列出剩余假设 → **问一句**要不要写决策表 → 不做别的。
+每个会话收尾都是三步：**先清点设计树，把没问过的决策全部补问**（不依赖"我已经问完了"的感觉）→ 汇总已定决策 + 用户明确跳过的题 → **问一句**要不要写决策表 → 不做别的。
+
+### 为什么收尾不再有"剩余假设"
+
+"剩余假设"是旧版最坏的一个出口：它把没问过的决策包装成背景信息，模型自己拍板，用户在结果里才发现。现在 `references/completeness.md` 把它定义成缺陷而不是收尾风格：
+
+- 设计树上的每个节点只有三种状态：**已答**、**用户两次跳过（declined）**、**未问**。没有"假设"这个状态。
+- 未问的节点一律在下一轮补问；跳过一次的题会带着"你上次跳过了"再问一次，两次才算 declined。
+- 如果答案会改动文件、行为、测试、文案、默认值或发布步骤，它就是决策，必须问；如果什么都不会改，它就不该出现在收尾里。
+- 事实查不到时，把不确定性变成一道选择题（"如果 API 不支持分页，是截断 1 万行还是报错？"），而不是替用户假设。
+- 每道题都有"详细度下限"：已定前提、要做的单个决策、答案会改动什么、推荐项及理由（还要说明为什么明显的替代项不选）；选择微妙时再加一句边界情形或具体例子。每个选项的 `description` 写清代价，而不是复述标签。
+- 明令禁止的收尾话术包括"尚未被问""剩余假设""我按此落地""先按 X 做""默认 X"。
+- 收尾第一行是**覆盖率**（例如"7 个分支，7 已答，0 跳过，0 未问"），让"有没有漏问"变成看得见的事实，而不是模型的一句"我问完了"。
+
+`grill-me`、`grill-with-forms`、`grill-with-docs` 三个入口都读同一份清点协议，所以不会有一条路径偷偷留尾巴。
 
 | 产物 | 谁写 | 触发 |
 |---|---|---|
@@ -143,7 +158,7 @@ foreach ($skill in 'grilling','grill-me','grill-with-forms','grill-with-docs') {
 index.js                 apply(ctx) → ctx.skills.registerProvider
 lib/skills.js            技能提供方：扫 assets/skills/*/SKILL.md，resourceBase = assets/
 assets/skills/*/SKILL.md  四个技能正文
-assets/references/*.md    共享参考（提问规则、卡片规则、术语表/ADR 格式、决策表格式）
+assets/references/*.md    共享参考（完整性清点、提问规则、卡片规则、术语表/ADR 格式、决策表格式）
 cordis.patch.yml         插入 grill-with-forms 插件行
 test/skills.spec.mjs     技能树契约测试
 docs/                    每个技能一篇说明（人读，随包发布）
@@ -181,7 +196,7 @@ dsh plugin --profile desktop add D:\git\grill-with-forms-dsh
 - **推荐徽标靠标签后缀。** 约定是推荐项排第一 + 标签末尾加 `(Recommended)`。如果你的客户端版本不渲染徽标，推荐仍在标签文字里，不会丢。
 - **提问工具按 agent preset 挂载。** 某些组装下没有提问提供方，技能会降级成文字提问，不会假装弹了卡片。
 - **子代理不能替你提问。** 归属另一个存活 agent 的子代理调用会被拒绝（`DELEGATED_CALLER`），未决问题必须写进子代理的最终结果。
-- **卡片上限是 UX 约束，不是能力约束。** 8 题、每题 8 个选项是刻意的：超过就该拆批或改成开放问题。
+- **卡片上限是 UX 约束，不是能力约束。** 8 题、每题 8 个选项是刻意的：超过就该拆批或改成开放问题。题数上限只限**一张卡片**——清点后如果还有 9 题以上，按依赖顺序连问几张卡，技能不会因为发过一张卡就收尾。
 
 ## 归属
 

@@ -21,22 +21,26 @@ Grilled on <date>. <One line: what this session was deciding.>
 | 2 | Where does the export land? | One file per run, under `%LOCALAPPDATA%` | custom |
 | 3 | Do we keep the legacy reader? | — | skipped |
 
-## Assumptions that remain
+## Questions declined
 
-- The partner API keeps returning ISO-8601 timestamps. Nothing in the session confirmed it.
-
-## Questions still open
-
-- Nothing. The frontier was empty at close.
+- Do we keep the legacy reader? — skipped twice. The decision stays open; nothing is
+  assumed in its place.
 ```
+
+There is deliberately no "Assumptions" section. The log records answers and declined
+questions; a decision that was never asked is a defect in the session, not an entry.
 
 ## Rules
 
 - **`Source` is `selected` or `custom`, matching how the answer arrived.** It tells a later reader how much weight to give the phrasing: a clicked label is your wording, a typed answer is theirs.
 - **Never paraphrase into the `Answer` column.** If the user wrote "只有桌面端", the row says `只有桌面端`, not "desktop only". The log's whole value is fidelity.
-- **A skipped question gets a row with `—` and `Source: skipped`.** It records that the question was asked and not answered, which is different from never having asked.
+- **A skipped question gets a row with `—` and `Source: skipped`.** It records that the
+  question was asked and not answered, which is different from never having asked. A
+  question skipped once is re-asked once before it counts as declined.
 - **Keep the question text short but unambiguous.** It is the only context the answer has later.
-- **Assumptions get their own section**, labelled as assumptions. A decision and an assumption must never look alike.
+- **Declined questions get their own section**, and only declined questions. Never add an
+  assumptions section: a decision that was never asked is an unfinished interview, and
+  writing it down as an assumption makes the defect look like a result.
 - **One file per grilled topic**, `<slug>` from the topic. Appending to an existing log for the same topic is correct; starting a second file for the same topic is not.
 
 ## Offering it

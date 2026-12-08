@@ -39,7 +39,7 @@ That difference is worth a separate entry because it is the whole disagreement a
 
 ## How it ends
 
-Same three steps as any grilling session: a summary of what settled, **one question** about writing `.grill/<slug>-decisions.md`, nothing else.
+Same steps as any grilling session: **sweep the tree and ask every unasked decision in detail** → close with one coverage line plus what settled and what you declined → **one question** about writing `.grill/<slug>-decisions.md` → nothing else. There is no "remaining assumptions" section; an unasked decision is an unfinished interview, not an assumption.
 
 That offer matters more here, not less. Cards at least pin an answer to a label you can quote back; an open answer lives only in the user's phrasing — "重试上限 3 次，第 4 次终止" in a paragraph becomes "重试有上限" the moment anything summarises it.
 

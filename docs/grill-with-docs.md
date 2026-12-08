@@ -28,6 +28,7 @@ The offer protocol lives in one file, read by both skills, because they never lo
 - You get few or no ADRs, and the ones you get are decisions you would hate to argue again.
 - It challenges a word you used because the existing glossary defines it differently.
 - You were asked **once**, at close, whether to write the decision log.
+- The close runs the completeness sweep: every design branch is answered or declined, and nothing is written from an assumption.
 
 ## Common questions
 

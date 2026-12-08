@@ -20,7 +20,8 @@ The cap applies to **the batch, not the round**:
 
 - split along dependency order, so the split is the decision tree's, not an arbitrary twelve-versus-eight cut;
 - if two questions are independent, splitting them across two cards costs one extra submit and changes nothing about the interview;
-- if a decision needs more than eight options, it is not a pick-list question — `references/form-batching.md` requires dropping `options` and asking it open.
+- if a decision needs more than eight options, it is not a pick-list question — `references/form-batching.md` requires dropping `options` and asking it open;
+- the ceiling never licenses an early close: the completeness sweep keeps issuing cards until no `unasked` row remains.
 
 So the interview keeps upstream's semantics (the whole ready set gets asked) while the card stays readable.
 
@@ -28,3 +29,4 @@ So the interview keeps upstream's semantics (the whole ready set gets asked) whi
 
 - [mcp-elicitation.md](mcp-elicitation.md)
 - `assets/references/form-batching.md` — the limits as the skill states them
+- `assets/references/completeness.md` — why the ceiling can never end a session early

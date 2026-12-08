@@ -226,3 +226,32 @@ test('every entry point offers the decision log while the library stays out of i
     }
   }
 })
+
+test('every skill links the completeness sweep and no longer closes on assumptions', async () => {
+  const provider = createGrillProvider()
+
+  for (const candidate of await provider.list()) {
+    const { content } = await provider.get(candidate)
+    assert.equal(
+      content.includes('references/completeness.md'),
+      true,
+      `${candidate.name} must link the completeness protocol`,
+    )
+    assert.equal(
+      /remaining assumptions as assumptions|and the remaining assumptions/.test(content),
+      false,
+      `${candidate.name} still closes by reporting assumptions`,
+    )
+  }
+})
+
+test('the completeness reference states the three node states and bans the tail', async () => {
+  const text = await readFile(join(RESOURCE_BASE.path, 'references', 'completeness.md'), 'utf8')
+
+  assert.match(text, /There is no "assumed" state/)
+  assert.match(text, /unasked/)
+  assert.match(text, /declined/)
+  assert.match(text, /detail floor/i)
+  assert.match(text, /尚未被问/)
+  assert.match(text, /I will go with X unless you object/)
+})

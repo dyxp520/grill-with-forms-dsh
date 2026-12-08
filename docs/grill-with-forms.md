@@ -10,7 +10,8 @@ investigate facts
   → take the ready set (dependencies answered, mutually independent)
   → one ask_user_question call for that whole set
   → answers arrive → recompute → next set
-  → frontier empty → settle, summarise, stop
+  → empty frontier → completeness sweep → ask anything still unasked
+  → every branch answered or declined → settle, summarise, stop
 ```
 
 The interview itself is `grilling`. This skill only decides **how a round is asked**.
@@ -48,14 +49,17 @@ Type `/grill-with-forms`. The model cannot start it on its own — an interview 
 - Each question is one decision, not two joined by "and".
 - You can answer every question by clicking, and can still type whenever your answer is not on the list.
 - Nothing is summarised as "decided" that you skipped.
+- Every question tells you what is already settled, what the answer changes, and why the recommendation is the recommendation.
+- The session does not end while a consequential branch is still unasked.
 
 ## How it ends
 
-Three steps, in order:
+Four steps, in order:
 
-1. A one-line-each summary of what got settled, and what is still an assumption.
-2. **One question**: whether to write the answers to `.grill/<slug>-decisions.md`. Prose, not a card — it arrives after the interview, so a card would be asking you to click at the exact moment you thought you were done. Say no and nothing is written.
-3. Nothing else. It never touches `GLOSSARY.md` or `docs/adr/`; those need judgement and belong to `/grill-with-docs`.
+1. **Sweep first.** Walk the design tree from the root; mark every node answered, declined, or unasked. Ask every `unasked` one, in detail, in the next round. Repeat until none are left. The 8-question ceiling is per card — a larger sweep continues in the following cards.
+2. A one-line coverage statement (branches answered / declined / zero unasked), then a one-line-each summary of what got settled, and what you declined (plus what stays open because of it). Never an "assumptions" section.
+3. **One question**: whether to write the answers to `.grill/<slug>-decisions.md`. Prose, not a card — it arrives after the interview, so a card would be asking you to click at the exact moment you thought you were done. Say no and nothing is written.
+4. Nothing else. It never touches `GLOSSARY.md` or `docs/adr/`; those need judgement and belong to `/grill-with-docs`.
 
 The log exists because a prose summary softens precise answers — "retries capped at 3, the fourth failure is terminal" quietly becomes "retries are bounded". The log keeps them verbatim and records whether each answer was clicked (`selected`) or typed (`custom`).
 
@@ -66,6 +70,8 @@ The log exists because a prose summary softens precise answers — "retries capp
 **Why is there a limit of 8?** A card is a fixed-height dialog; past eight questions you are navigating, not deciding. Split along dependency order, not by count.
 
 **The model asked me something it could have looked up.** That is a bug in the round — `references/grilling.md` names it as the most common way to waste your patience. Close the card and say so.
+
+**It ended with a list of "assumptions" instead of questions.** That is the defect this bundle now explicitly forbids. `references/completeness.md` requires a sweep and bans every tail phrasing ("尚未被问", "剩余假设", "我按此落地"). Re-run `/grill-with-forms` and it must put those items back on a card, in detail.
 
 **Can I use this without the plugin?** Yes — copy `assets/skills/*` plus `assets/references/*` into `~/.dsh/skills/`. The README has the exact command.
 

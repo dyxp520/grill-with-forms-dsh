@@ -14,7 +14,8 @@ User goal
   → one ask_user_question call asks that whole layer
   → native card: single/multi select, recommendation badge, free text
   → answers arrive, recompute the frontier, ask the next layer
-  → empty frontier → settled decisions + remaining assumptions
+  → empty frontier → sweep the whole tree: ask every unasked decision
+  → every branch answered or explicitly declined → settled decisions + declined questions
 ```
 
 ## Three entry points
@@ -40,7 +41,7 @@ Without npm, use the git source or a tarball:
 
 ```powershell
 dsh plugin --profile desktop add github:Binghui-H/grill-with-forms-dsh
-dsh plugin --profile desktop add ./dsh-grill-with-forms-0.1.0.tgz
+dsh plugin --profile desktop add ./dsh-grill-with-forms-0.1.1.tgz
 ```
 
 For local development, point at the working directory:
@@ -74,7 +75,21 @@ The typed-answer case is not an edge case: with a text box in front of them, use
 
 ## Artifacts
 
-Every session closes the same way: a summary of what settled, **one question** asking whether to write the decision log, and nothing else.
+Every session closes the same way: **sweep the design tree and ask every unasked decision first** (never trust "I think I've asked everything") → summarise what settled plus what the user declined → **one question** asking whether to write the decision log, and nothing else.
+
+### Why there are no "remaining assumptions"
+
+The old close had a bad escape hatch: a list of decisions the model never asked, dressed as background, decided by the model. `references/completeness.md` turns that into a defect instead of a closing style:
+
+- Every node is **answered**, **declined** (skipped twice), or **unasked**. There is no "assumed" state.
+- Unasked nodes are asked in the next round, in detail. A question skipped once is re-asked once with a note; only a second skip makes it declined.
+- If the answer changes a file, behaviour, test, string, default, or rollout step, it is a decision and it is asked. If it changes nothing, it does not belong in the close at all.
+- When a fact cannot be established, turn the uncertainty into a choice ("if the API does not page, cap at 10k rows or fail?"), not an assumption.
+- Every question carries the detail floor: settled context, the single decision, what the answer changes, and the recommendation with its reason — including why the obvious alternative loses; add the boundary case when the choice is subtle. Every option description states its consequence.
+- Forbidden close phrasings include "remaining assumptions", "尚未被问", "剩余假设", "我按此落地", "I'll proceed with…", "default to X".
+- The first line of the close is **coverage** ("7 branches: 7 answered, 0 declined, 0 unasked"), so "did anything get skipped" is a fact the user can see, not the model's word that it asked everything.
+
+All three entry points read the same completeness protocol, so none of them can quietly leave a tail.
 
 | Artifact | Written by | Trigger |
 |---|---|---|
@@ -98,7 +113,7 @@ The original was an MCP server using `elicitation/create`. None of that survives
 - The recommendation badge derives from a `(Recommended)` label suffix.
 - The question tool is mounted per agent preset; without it the skills ask in prose rather than pretending a card was shown.
 - A subagent owned by another live agent cannot ask the user (`DELEGATED_CALLER`).
-- The 8-question and 8-option ceilings are deliberate UX limits: past them, split the batch or ask open.
+- The 8-question and 8-option ceilings are deliberate UX limits: past them, split the batch or ask open. The question ceiling is **per card**, not per session: a clean sweep with more than eight questions continues in the following cards.
 
 ## Attribution
 

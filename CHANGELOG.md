@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1
+
+Close the "remaining assumptions" tail.
+
+- New reference `assets/references/completeness.md`: the completeness sweep, the three node states (`answered` / `declined` / `unasked`), the question-detail floor, and the list of forbidden close phrasings ("尚未被问", "剩余假设", "我按此落地", "remaining assumptions", "I'll proceed with…").
+- An unasked decision is now a **defect**, not a closing style. Before any close, the skill walks the whole design tree from the root and asks every `unasked` node in detail; a question skipped once is re-asked once before it counts as declined.
+- Every question carries four detail sentences — settled context, the single decision, what the answer changes, and the recommendation with its reason — and every option `description` states its consequence. The 8-question ceiling is now explicitly per card, not per session: a larger sweep continues across consecutive cards.
+- The decision log no longer has an "Assumptions that remain" section; it records declined questions instead.
+- All four skills and the docs now share the same close: sweep → settled decisions + declined questions → one decision-log offer. No assumptions section anywhere.
+- Contract tests assert that every skill links the completeness protocol and that no skill body reintroduces the old assumptions close.
+
 ## 0.1.0
 
 First release, built for DeepSeek Harness.
